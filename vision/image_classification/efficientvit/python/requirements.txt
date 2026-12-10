@@ -1,0 +1,27 @@
+# Runtime dependencies for EfficientViT (M0 / M2, ImageNet-1k)
+# Torch pipeline (checkpoint load + BN fuse + ONNX export)
+torch==2.11.0
+torchvision==0.26.0
+timm==1.0.29
+
+# ONNX -> TensorFlow SavedModel bridge
+onnx==1.19.1
+onnx2tf==1.29.24
+onnx_graphsurgeon==0.5.8
+onnxruntime==1.23.0
+onnxsim==0.4.36
+sng4onnx==2.0.1
+
+# TensorFlow / TFLite runtime
+tensorflow==2.19.0
+keras==3.12.4
+flatbuffers==25.12.19
+protobuf==4.25.5
+absl-py==2.5.0
+h5py==3.11.0
+
+# Image + IO helpers
+pillow==12.3.0
+numpy==1.26.4
+tqdm==4.70.1
+psutil==5.9.5

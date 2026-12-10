@@ -1,0 +1,9 @@
+tensorflow==2.19.0
+opencv-python==4.11.0.86
+numpy==1.26.4
+onnx==1.19.1
+onnx2tf==1.29.24
+torch==2.14.1
+onnxruntime==1.23.0
+tqdm==4.70.0
+onnx2tf==1.29.24

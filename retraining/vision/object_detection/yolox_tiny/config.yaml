@@ -1,0 +1,70 @@
+#  LibreYOLO configuration.
+# -----------------------------------------------------------------------------
+# Training configuration
+# -----------------------------------------------------------------------------
+
+training:
+  epochs: 100
+  batch: 64
+  image_size: 224
+  device: auto
+  workers: 8
+  seed: 0
+  optimizer: sgd
+  lr0: 0.01
+
+# -----------------------------------------------------------------------------
+#  Output folder & saving
+# -----------------------------------------------------------------------------
+ 
+  save_period: 10  # Save a checkpoint (.pt file) every N epochs.
+  val_loss: true   # Whether to calculate and report validation loss during training.
+  eval_interval: 10  # Run validation every N epochs.
+  max_det: 300  # Maximum number of detections kept per image during validation.
+  save_plots: true  # Save loss/accuracy plots at the end of training (PNG files).
+  log_interval: 10  # Print training progress every N steps.
+
+# -----------------------------------------------------------------------------
+# Retraining configuration
+# -----------------------------------------------------------------------------
+# This wrapper always trains the YOLOX-tiny architecture.
+# 'retraining_model_path' selects the training mode and accepts ONLY two values:
+#
+#   1) null                    -> train from scratch (random init).
+#                                 Requires 'freeze: null' below.
+#   2) LibreYOLOXt.pt          -> auto-download the tiny pretrained weights
+#                                 into ./model/ and fine-tune from them.
+#                                 Any 'freeze' setting is allowed.
+retraining:
+  # example: retraining_model_path: null            # train from scratch
+  # example: retraining_model_path: LibreYOLOXt.pt  # auto-download tiny weights
+  retraining_model_path: LibreYOLOXt.pt
+
+  # Which layers to freeze during training.
+  # example: freeze: null -> train every layer (required when retraining_model_path is null).
+  # example: freeze: backbone -> freeze the backbone (quick fine-tuning setup).
+
+  freeze: null
+
+# -----------------------------------------------------------------------------
+# Dataset configuration
+# -----------------------------------------------------------------------------
+
+path: .
+# Replace <dataset-name> with your dataset folder. The 'test' split is optional;
+# remove both 'test' lines if your dataset has no held-out test split.
+train: dataset/<dataset-name>/images/train
+val: dataset/<dataset-name>/images/valid
+test: dataset/<dataset-name>/images/test
+
+annotations:
+  train: dataset/<dataset-name>/annotations/train/_annotations.coco.json
+  val: dataset/<dataset-name>/annotations/valid/_annotations.coco.json
+  test: dataset/<dataset-name>/annotations/test/_annotations.coco.json
+
+# 'nc' must equal the number of 'names' entries and of dataset categories.
+# Names are matched to the COCO JSON category names; keys are zero-based.
+nc: 2
+names:
+  0: class_a
+  1: class_b

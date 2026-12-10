@@ -1,0 +1,63 @@
+# KWS DS-CNN (keyword spotting) configuration.
+# -----------------------------------------------------------------------------
+# Training configuration
+# -----------------------------------------------------------------------------
+
+training:
+  epochs: 36
+  batch: 100
+  device: auto              # auto | cpu | cuda | cuda:<N>
+  seed: 42
+  lr0: 0.0005               # Adam learning rate
+  lr_scheduler: step        # step | cosine | none
+                            # step: lr0 until epoch 12, lr0/5 until 24, lr0/25 until 36,
+                            # then lr0/50 (MLCommons reference schedule for lr0=0.0005)
+
+  # Audio augmentation, applied to the training split only.
+  time_shift_ms: 100        # random time shift in [-N, +N] ms (0 disables)
+
+# -----------------------------------------------------------------------------
+#  Output folder & saving
+# -----------------------------------------------------------------------------
+  # Results (weights, logs, plots) are always saved under:
+  #   <this_folder>/checkpoints/run-<timestamp>/
+
+  save_period: 10           # write last.keras and epoch_<N>.keras every N epochs
+  eval_interval: 1          # validate every N epochs (the last epoch is always validated)
+  save_plots: true          # loss / accuracy PNGs at end of training
+  log_interval: 200         # per-step progress every N batches
+
+# -----------------------------------------------------------------------------
+# Retraining configuration
+# -----------------------------------------------------------------------------
+# Two modes, selected purely by retraining.retraining_model_path:
+#   - null            -> train from scratch
+#   - kws_ref_model   -> retrain from the MLCommons Tiny pretrained DS-CNN
+#                        (auto-downloaded on first run and cached in ./model/)
+
+retraining:
+  # retraining_model_path: null            -> train from scratch (Mode A)
+  # retraining_model_path: kws_ref_model   -> retrain from pretrained (Mode B)
+  retraining_model_path: kws_ref_model
+
+  # Which layers to freeze during training.
+  # example: freeze: null     -> train every layer (required when retraining_model_path is null).
+  # example: freeze: backbone -> freeze everything except the final Dense classifier.
+
+  freeze: null              # null | backbone   (must be null for Mode A)
+
+# -----------------------------------------------------------------------------
+# Dataset configuration
+# -----------------------------------------------------------------------------
+# One folder per class (keyword) in each split, holding 16 kHz mono 16-bit WAVs:
+#   <train_dir>/<class_a>/*.wav
+#   <train_dir>/<class_b>/*.wav
+#   ...
+# `path` is the base directory; `train`, `val` and `test` are resolved relative
+# to it (or used as-is if absolute).
+path: .
+# Replace <dataset-name> with your dataset folder. 'test' is optional.
+train: dataset/<dataset-name>/train
+val: dataset/<dataset-name>/valid
+test: dataset/<dataset-name>/test
+# Class count and names are read from the train/ sub-folder names (sorted).

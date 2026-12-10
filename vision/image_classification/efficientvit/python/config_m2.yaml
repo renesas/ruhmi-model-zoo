@@ -1,0 +1,38 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# MCU Compile Configuration — EfficientViT-M2 (Image Classification)
+# ──────────────────────────────────────────────────────────────────────────────
+# Usage (from repo root):
+#   python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py vision/image_classification/efficientvit/python/config_m2.yaml
+#
+# NOTE: EfficientViT is deployed with the TFLM backend.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ---------------------------------------------------------------------------
+# Required: Model input and output paths
+# ---------------------------------------------------------------------------
+model_path: vision/image_classification/efficientvit/python/model/efficientvit_m2_224x224_int8.tflite
+output_dir: vision/image_classification/efficientvit/embedded_c/m2/src_mcu
+
+# ---------------------------------------------------------------------------
+# Required: Target platform — must be exactly 'cpu' or 'npu'
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN (Cortex-M85)  |  'npu' → Ethos-U55 NPU
+
+# ---------------------------------------------------------------------------
+# Quantization
+# ---------------------------------------------------------------------------
+quantize: false    # Model is already full-integer INT8 — no further quantization
+
+# ---------------------------------------------------------------------------
+# Model metadata
+# ---------------------------------------------------------------------------
+model_name: efficientvit_m2
+task: image_classification
+input_shape: [1, 224, 224, 3]
+output_shape: [1, 1000]
+
+# ---------------------------------------------------------------------------
+# External memory
+# ---------------------------------------------------------------------------
+external: false            # Set true to force external memory mode
+memory_threshold: 0.8      # Model size threshold in MB for auto-detecting external memory need

@@ -1,0 +1,40 @@
+# =============================================================================
+# MCU Compile Configuration — MCUNet-in0
+# Usage (from repo root):
+#   python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py vision/image_classification/mcunet/python/config.yaml
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Model input and output paths  (relative to repo root)
+# ---------------------------------------------------------------------------
+model_path: vision/image_classification/mcunet/python/model/mcunet_in0_INT8.tflite
+output_dir: vision/image_classification/mcunet/embedded_c/src_mcu
+
+# ---------------------------------------------------------------------------
+# Target platform
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN  |  'npu' → Ethos-U55 NPU (requires INT8)
+
+# ---------------------------------------------------------------------------
+# Quantization  (model is already INT8 — disable)
+# ---------------------------------------------------------------------------
+quantize: false
+
+# ---------------------------------------------------------------------------
+# Memory
+# ---------------------------------------------------------------------------
+external: true
+memory_threshold: 0.8
+memory_mode: Sram_Only
+
+# ---------------------------------------------------------------------------
+# Calibration  (not needed — model already quantized)
+# ---------------------------------------------------------------------------
+calib_data: ''
+calib_num: 5
+
+# ---------------------------------------------------------------------------
+# Output options
+# ---------------------------------------------------------------------------
+suffix: ''
+host_evaluate: false

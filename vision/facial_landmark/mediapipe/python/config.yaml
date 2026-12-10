@@ -1,0 +1,49 @@
+# =============================================================================
+# MCU Compile Configuration — MediaPipe Face Landmark (Facial Landmark)
+# Usage (from repo root): python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py vision/facial_landmark/mediapipe/python/config.yaml
+# =============================================================================
+
+# ---------------------------------------------------------------------------
+# Required: Model input and output paths
+# ---------------------------------------------------------------------------
+model_path: vision/facial_landmark/mediapipe/python/model/face_landmark_INT8.tflite   # Path to model file (.tflite)
+output_dir: vision/facial_landmark/mediapipe/embedded_c/src_mcu                  # Output directory for compiled C-code
+
+# ---------------------------------------------------------------------------
+# Required: Target platform — must be exactly 'cpu' or 'npu'
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN | 'npu' → Ethos-U55 (requires INT8)
+
+# ---------------------------------------------------------------------------
+# Quantization
+# ---------------------------------------------------------------------------
+quantize: false    # Model is already INT8 — no further quantization needed
+
+# ---------------------------------------------------------------------------
+# External memory
+# ---------------------------------------------------------------------------
+external: false            # Set true to force external memory mode (enables Vela OSPI for NPU)
+memory_threshold: 0.8      # Model size threshold in MB for auto-detecting external memory need
+
+# ---------------------------------------------------------------------------
+# Calibration data (used when quantize: true)
+# ---------------------------------------------------------------------------
+calib_data: ''   # Path to calibration data (.npy file or directory). Leave empty for random data.
+calib_num: 5     # Number of calibration samples
+
+# ---------------------------------------------------------------------------
+# Vela configuration (NPU only)
+# ---------------------------------------------------------------------------
+memory_mode: Sram_Only    # 'Sram_Only' or 'Shared_Sram'
+optimization: Performance # 'Performance' or 'Size'
+suffix: ''                # Optional suffix appended to generated source file names
+
+# ---------------------------------------------------------------------------
+# Evaluation options
+# ---------------------------------------------------------------------------
+host_evaluate: false   # TFLM host invocation smoke test (CPU only)
+
+# ---------------------------------------------------------------------------
+# Output options
+# ---------------------------------------------------------------------------
+result: ''     # Path for JUnit XML output (leave empty to skip)

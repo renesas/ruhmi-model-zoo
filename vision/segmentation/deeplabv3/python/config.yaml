@@ -1,0 +1,30 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# MCU Compile Configuration — DeepLabV3 (Semantic Segmentation)
+# ──────────────────────────────────────────────────────────────────────────────
+# Usage (from repo root):
+#   python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py vision/segmentation/deeplabv3/python/config.yaml
+#
+# NOTE: DeepLabV3 is deployed with the TFLM backend.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ---------------------------------------------------------------------------
+# Required: Model input and output paths
+# ---------------------------------------------------------------------------
+model_path: vision/segmentation/deeplabv3/python/model/deeplabv3_257_int8_logits.tflite
+output_dir: vision/segmentation/deeplabv3/embedded_c/src_mcu
+
+# ---------------------------------------------------------------------------
+# Required: Target platform — must be exactly 'cpu' or 'npu'
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN (Cortex-M85)  |  'npu' → Ethos-U55 NPU
+
+# ---------------------------------------------------------------------------
+# Quantization
+# ---------------------------------------------------------------------------
+quantize: false    # Model is already full-integer INT8 — no further quantization
+
+# ---------------------------------------------------------------------------
+# External memory
+# ---------------------------------------------------------------------------
+external: false            # Set true to force external memory mode
+memory_threshold: 0.8      # Model size threshold in MB for auto-detecting external memory need

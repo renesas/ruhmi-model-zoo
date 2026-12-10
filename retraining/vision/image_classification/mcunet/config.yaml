@@ -1,0 +1,60 @@
+# MCUNET-in0 configuration.
+# -----------------------------------------------------------------------------
+# Training configuration
+# -----------------------------------------------------------------------------
+
+training:
+  epochs: 300
+  batch: 128
+  image_size: 48          # null -> use mcunet-in0's native resolution (48)
+  device: auto              # auto | cpu | cuda | cuda:<N>
+  workers: 0
+  seed: 42
+  optimizer: sgd            # sgd | adam | adamw
+  lr0: 0.05
+
+# -----------------------------------------------------------------------------
+#  Output folder & saving
+# -----------------------------------------------------------------------------
+  # Results (weights, logs, plots) are always saved under:
+  #   <this_repo>/checkpoints/run-<timestamp>/
+
+  save_period: 100           # write last.pth and epoch_<N>.pth every N epochs
+  eval_interval: 100         # validate every N epochs
+  save_plots: true          # loss / accuracy PNGs at end of training
+  log_interval: 100          # per-step progress every N batches
+
+# -----------------------------------------------------------------------------
+# Retraining configuration
+# -----------------------------------------------------------------------------
+# Two modes, selected purely by retraining.retraining_model_path:
+#   - null              -> train from scratch
+#   - mcunet-in0.pth    -> retrain from the official pretrained weights
+#                          (auto-downloaded on first run and cached in ./model/)
+
+retraining:
+  # retraining_model_path: null              -> train from scratch (Mode A)
+  # retraining_model_path: mcunet-in0.pth    -> retrain from pretrained (Mode B)
+  retraining_model_path: mcunet-in0.pth
+
+  # Which layers to freeze during training.
+  # example: freeze: null -> train every layer (required when retraining_model_path is null).
+  # example: freeze: backbone -> freeze the backbone (quick fine-tuning setup).
+
+  freeze: backbone              # null | backbone   (must be null for Mode A)
+
+# -----------------------------------------------------------------------------
+# Dataset configuration
+# -----------------------------------------------------------------------------
+# Torchvision ImageFolder layout is expected under train/ and val/:
+#   <train_dir>/<class_a>/*.jpg
+#   <train_dir>/<class_b>/*.jpg
+#   ...
+# `path` is the base directory; `train` and `val` are resolved relative to it
+# (or used as-is if absolute).
+path: .
+# Replace <dataset-name> with your dataset folder. 'test' is optional.
+train: dataset/<dataset-name>/train
+val: dataset/<dataset-name>/valid
+test: dataset/<dataset-name>/test
+# Class count and names are read from the train/ sub-folder names.

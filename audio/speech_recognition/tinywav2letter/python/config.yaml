@@ -1,0 +1,51 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# MCU Compile Configuration — TinyWav2letter (Speech Recognition)
+# ──────────────────────────────────────────────────────────────────────────────
+# Usage (from repo root):
+#   python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py audio/speech_recognition/tinywav2letter/python/config.yaml
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ---------------------------------------------------------------------------
+# Required: Model input and output paths
+# ---------------------------------------------------------------------------
+model_path: audio/speech_recognition/tinywav2letter/python/model/tiny_wav2letter_pruned_int8.tflite
+output_dir: audio/speech_recognition/tinywav2letter/embedded_c/src_mcu
+
+# ---------------------------------------------------------------------------
+# Required: Target platform — must be exactly 'cpu' or 'npu'
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN (Cortex-M85)  |  'npu' → Ethos-U55 NPU
+
+# ---------------------------------------------------------------------------
+# Quantization
+# ---------------------------------------------------------------------------
+quantize: false    # Model is already INT8 — no further quantization needed
+
+# ---------------------------------------------------------------------------
+# External memory
+# ---------------------------------------------------------------------------
+external: false            # Set true to force external memory mode
+memory_threshold: 0.8      # Model size threshold in MB for auto-detecting external memory need
+
+# ---------------------------------------------------------------------------
+# Calibration data (used when quantize: true)
+# ---------------------------------------------------------------------------
+calib_data: ''   # Path to calibration data (.npy file or directory). Leave empty for random data.
+calib_num: 5     # Number of calibration samples
+
+# ---------------------------------------------------------------------------
+# Vela configuration (NPU only)
+# ---------------------------------------------------------------------------
+memory_mode: Sram_Only    # 'Sram_Only' or 'Shared_Sram'
+optimization: Performance # 'Performance' or 'Size'
+suffix: ''                # Optional suffix appended to generated source file names
+
+# ---------------------------------------------------------------------------
+# Evaluation options
+# ---------------------------------------------------------------------------
+host_evaluate: false   # TFLM host invocation smoke test (CPU only)
+
+# ---------------------------------------------------------------------------
+# Output options
+# ---------------------------------------------------------------------------
+result: ''     # Path for JUnit XML output (leave empty to skip)

@@ -1,0 +1,84 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+venv/
+.venv/
+.ruhmi_venv/
+.venv_*/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+
+# Locally generated models, compiled C code and user data (not distributed)
+*.tflite
+*.onnx
+*.h5
+*.pte
+*.pth
+*.pt
+**/python/model/*
+!**/python/model/*.csv
+!**/python/model/*.names
+**/embedded_c/**/src_mcu*/
+**/sample_images/
+**/sample_audio/
+
+*.gitkeep
+
+# ---------------------------------------------------------------------------
+# Retraining pipelines (retraining/)
+# ---------------------------------------------------------------------------
+# Local, per-user artefacts of the retraining pipelines. Customers bring
+# their own dataset; runs, converted models and compiled sources are outputs.
+retraining/**/dataset/
+retraining/**/checkpoints/
+retraining/**/model/
+retraining/**/embedded_c/
+retraining/**/third_party/
+
+# Per-model training virtual environments (e.g. .venv_yolox_retraining)
+retraining/**/.venv*/
+
+# onnx2tf calibration placeholder written next to tflite_conversion.py
+retraining/**/*.npy
+
+# Internal validation scripts (not shipped with the retraining pipelines)
+retraining/**/validate.py
+
+# Compiler output written under embedded_c/ (config.yaml output_dir)
+**/embedded_c/**/src_mcu*/*_tflm*/
+
+# ---------------------------------------------------------------------------
+# Files generated or downloaded by the python/ scripts
+# ---------------------------------------------------------------------------
+**/python/Datasets/
+**/python/datasets/
+**/python/output/
+**/python/outputs/
+**/python/downloads/
+**/python/third_party/
+**/python/pretrained/
+**/python/saved_model*
+**/python/*.npy
+**/pretrained/_onnx2tf_*/
+**/_align_cache/

@@ -1,0 +1,38 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# MCU Compile Configuration — FastDepth (Depth Estimation)
+# ──────────────────────────────────────────────────────────────────────────────
+# Usage (from repo root):
+#   python ../ruhmi-mcu-tflm/scripts/mcu_compile_tflm.py vision/depth_estimation/fast_depth/python/config.yaml
+#
+# NOTE: FastDepth is deployed with the TFLM backend.
+# ──────────────────────────────────────────────────────────────────────────────
+
+# ---------------------------------------------------------------------------
+# Required: Model input and output paths
+# ---------------------------------------------------------------------------
+model_path: vision/depth_estimation/fast_depth/python/model/fastdepth_224x224_int8.tflite
+output_dir: vision/depth_estimation/fast_depth/embedded_c/src_mcu
+
+# ---------------------------------------------------------------------------
+# Required: Target platform — must be exactly 'cpu' or 'npu'
+# ---------------------------------------------------------------------------
+target: cpu        # 'cpu' → CMSIS-NN (Cortex-M85)  |  'npu' → Ethos-U55 NPU
+
+# ---------------------------------------------------------------------------
+# Quantization
+# ---------------------------------------------------------------------------
+quantize: false    # Model is already full-integer INT8 — no further quantization
+
+# ---------------------------------------------------------------------------
+# Model metadata
+# ---------------------------------------------------------------------------
+model_name: fast_depth
+task: depth_estimation
+input_shape: [1, 224, 224, 3]
+output_shape: [1, 224, 224, 1]
+
+# ---------------------------------------------------------------------------
+# External memory
+# ---------------------------------------------------------------------------
+external: false            # Set true to force external memory mode
+memory_threshold: 0.8      # Model size threshold in MB for auto-detecting external memory need

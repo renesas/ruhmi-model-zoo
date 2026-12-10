@@ -1,0 +1,15 @@
+opencv-python==4.11.0.86
+tqdm==4.70.1
+tensorflow==2.21.0
+tf_keras==2.21.0
+onnx-graphsurgeon==0.6.1
+psutil==7.2.2
+ai-edge-litert==2.4.0
+torch==2.11.0
+torchvision==0.26.0
+onnx==1.19.*
+onnxruntime==1.23.0
+onnxsim==0.7.3
+onnx2tf==1.28.8
+onnxscript==0.7.0
+sng4onnx==2.0.1

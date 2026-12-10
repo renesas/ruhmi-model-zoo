@@ -1,0 +1,11 @@
+# KWS DS-CNN retraining (Python 3.10). Versions verified with train.py and
+# tflite_conversion.py.
+tensorflow[and-cuda]==2.21.0 ; sys_platform == "linux"
+tensorflow==2.21.0 ; sys_platform != "linux"
+keras==3.12.4
+numpy==2.2.6
+PyYAML==6.0.3
+matplotlib==3.10.9
+# Optional LiteRT interpreter for .tflite validation; scripts fall back to
+# tf.lite.Interpreter where no wheel is available.
+ai-edge-litert==2.3.0 ; sys_platform != "win32"
